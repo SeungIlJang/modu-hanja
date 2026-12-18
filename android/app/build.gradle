@@ -40,6 +40,14 @@ android {
     }
 }
 
+// 서명 키 없이 출시 빌드(bundleRelease·assembleRelease)를 하면 스토어에 올릴 수 없는 파일이 나오므로 바로 멈춘다.
+gradle.taskGraph.whenReady { graph ->
+    def wantsRelease = graph.allTasks.any { t -> t.project == project && (t.name == 'bundleRelease' || t.name == 'assembleRelease') }
+    if (wantsRelease && !keystorePropsFile.exists()) {
+        throw new GradleException("android/keystore.properties가 없습니다. android/keystore.properties.example을 참고해 만든 뒤 다시 빌드하세요.")
+    }
+}
+
 repositories {
     flatDir{
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'

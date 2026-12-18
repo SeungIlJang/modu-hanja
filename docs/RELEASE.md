@@ -34,9 +34,9 @@ node scripts/build-licenses.mjs   # 라이브러리를 바꾼 뒤 라이선스 �
 
 | 할 일 | 내용 |
 |---|---|
-| GitHub 저장소 | `modu-hanja` 저장소를 만들고 올린다. Settings → Pages → Source를 **GitHub Actions**로. 저장소 이름이 다르면 `package.json`의 `homepage`를 고친다 |
-| Android 서명 키 | 출시용 키스토어를 만들고 `android/keystore.properties`(storeFile, storePassword, keyAlias, keyPassword)에 적는다. 이 파일과 키는 저장소에 올리지 않는다(.gitignore에 있음). 키를 잃으면 앱을 갱신할 수 없으니 따로 보관 |
-| Play Console | 앱 만들기(패키지 `com.moduseries.hanja`), 개인정보처리방침 주소, 데이터 보안 양식(수집하는 데이터 없음), 콘텐츠 등급, 출시 서명 |
+| GitHub 저장소 | 완료(2026-12-18): `SeungIlJang/modu-hanja`, Pages Source = GitHub Actions |
+| Android 서명 키·AAB | `docs/ANDROID_BUILD.md`대로 SDK가 있는 PC에서 만든다. 키(`*.jks`)와 `android/keystore.properties`(예시: `keystore.properties.example`)는 저장소에 올리지 않는다. 키를 잃으면 업로드 키 재설정이 필요하니 따로 보관 |
+| Play Console | 앱 만들기(패키지 `com.moduseries.hanja`), 개인정보처리방침 주소(`https://seungiljang.github.io/modu-hanja/privacy.html`, 파일은 `public/privacy.html`), 데이터 보안 양식(수집하는 데이터 없음), 콘텐츠 등급, 출시 서명 |
 | App Store Connect | 번들 ID `com.moduseries.hanja` 등록, 앱 만들기, 개인정보 "데이터 수집 안 함", Mac의 Xcode에서 서명·업로드 |
 | 대한상의 문의 | 배정한자·훈·음 자료 사용 가능 여부(스토어 공개 전) |
 
