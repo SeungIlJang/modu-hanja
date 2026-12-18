@@ -1,0 +1,121 @@
+{
+ "level": 5,
+ "minutes": 60,
+ "total": 580,
+ "pass": 406,
+ "areas": [
+  {
+   "key": "hanja",
+   "name": "한자",
+   "points": 4,
+   "types": [
+    {
+     "type": "strokeOrder",
+     "count": 2
+    },
+    {
+     "type": "strokes",
+     "count": 2
+    },
+    {
+     "type": "radical",
+     "count": 2
+    },
+    {
+     "type": "kind",
+     "count": 2
+    },
+    {
+     "type": "eum",
+     "count": 6
+    },
+    {
+     "type": "eum2h",
+     "count": 5
+    },
+    {
+     "type": "sameEum",
+     "count": 5
+    },
+    {
+     "type": "hun",
+     "count": 6
+    },
+    {
+     "type": "hun2h",
+     "count": 5
+    },
+    {
+     "type": "synonym",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "key": "vocab",
+   "name": "어휘",
+   "points": 6,
+   "types": [
+    {
+     "type": "sameReading",
+     "count": 3
+    },
+    {
+     "type": "commonChar",
+     "count": 8
+    },
+    {
+     "type": "antonym",
+     "count": 4
+    },
+    {
+     "type": "idiomBlank",
+     "count": 5
+    },
+    {
+     "type": "idiomMeaning",
+     "count": 5
+    },
+    {
+     "type": "meaning2idiom",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "key": "reading",
+   "name": "독해",
+   "points": 8,
+   "types": [
+    {
+     "type": "sentenceEum",
+     "count": 6
+    },
+    {
+     "type": "sentenceMeaning",
+     "count": 6
+    },
+    {
+     "type": "sentenceBlank",
+     "count": 3
+    },
+    {
+     "type": "sentenceWrong",
+     "count": 3
+    },
+    {
+     "type": "sentenceWord",
+     "count": 3
+    },
+    {
+     "type": "sentencePhrase",
+     "count": 3
+    },
+    {
+     "type": "passage",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}

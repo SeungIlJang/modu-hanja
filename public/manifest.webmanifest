@@ -1,0 +1,15 @@
+{
+  "name": "모두의 한자놀이-급수놀이",
+  "short_name": "한자놀이",
+  "description": "상공회의소 한자 시험 기준에 맞춘 비공식 연습 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F1E6",
+  "theme_color": "#F7F1E6",
+  "icons": [
+    { "src": "icons/icon-192.webp", "type": "image/webp", "sizes": "192x192", "purpose": "any" },
+    { "src": "icons/icon-512.webp", "type": "image/webp", "sizes": "512x512", "purpose": "any" }
+  ]
+}

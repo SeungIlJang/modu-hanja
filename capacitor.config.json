@@ -1,0 +1,10 @@
+{
+  "appId": "com.moduseries.hanja",
+  "appName": "모두의 한자놀이",
+  "webDir": "dist",
+  "backgroundColor": "#F7F1E6",
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "CapacitorUpdater": { "autoUpdate": false }
+  }
+}

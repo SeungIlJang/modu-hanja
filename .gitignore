@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-app/
+# 공식 첨부파일과 원본 자료(재배포하지 않음), Unihan 원본
+research/
+fonts-src/
+# 앱 서명 키와 비밀번호(저장소에 넣지 않는다)
+android/keystore.properties
+*.jks
+*.keystore
+release/

@@ -1,0 +1,77 @@
+{
+ "level": 8,
+ "minutes": 30,
+ "total": 250,
+ "pass": 150,
+ "areas": [
+  {
+   "key": "hanja",
+   "name": "한자",
+   "points": 4,
+   "types": [
+    {
+     "type": "strokes",
+     "count": 2
+    },
+    {
+     "type": "radical",
+     "count": 2
+    },
+    {
+     "type": "eum",
+     "count": 7
+    },
+    {
+     "type": "eum2h",
+     "count": 7
+    },
+    {
+     "type": "hun",
+     "count": 6
+    },
+    {
+     "type": "hun2h",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "key": "vocab",
+   "name": "어휘",
+   "points": 6,
+   "types": [
+    {
+     "type": "w2r",
+     "count": 6
+    },
+    {
+     "type": "r2w",
+     "count": 3
+    },
+    {
+     "type": "w2m",
+     "count": 3
+    },
+    {
+     "type": "m2w",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "reading",
+   "name": "독해",
+   "points": 8,
+   "types": [
+    {
+     "type": "sentenceEum",
+     "count": 3
+    },
+    {
+     "type": "sentenceMeaning",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

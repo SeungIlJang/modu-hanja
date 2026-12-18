@@ -1,0 +1,84 @@
+/* 한자 놀이와 어휘 놀이가 함께 쓰는 게임 화면 모양 */
+.game-page { gap:var(--space-4); }
+.top { display:flex; align-items:center; gap:var(--space-2); margin-left:calc(-1 * var(--space-3)); }
+.progress { flex:1; display:flex; align-items:center; gap:var(--space-2); }
+.progress .bar { flex:1; }
+.count { font-variant-numeric:tabular-nums; min-width:4.5em; text-align:right; }
+.streak { display:inline-flex; align-items:center; gap:2px; font-weight:700; color:var(--muted); min-width:3em; justify-content:flex-end; }
+.streak.hot { color:var(--accent); }
+
+.prompt { display:flex; flex-direction:column; align-items:center; gap:var(--space-2); min-height:190px; justify-content:center; }
+.ask { display:flex; align-items:center; gap:var(--space-2); }
+.hero {
+  font-size:var(--text-hanja-hero); width:1.5em; height:1.5em; display:grid; place-items:center;
+  background:var(--surface); border:2px solid var(--line-strong); border-radius:var(--radius-l); box-shadow:var(--shadow);
+  animation:enter var(--dur) var(--ease-pop);
+}
+.reading {
+  font-size:calc(var(--text-title) + 12px); font-weight:800; padding:var(--space-5) var(--space-6);
+  background:var(--surface); border:2px solid var(--line-strong); border-radius:var(--radius-l); box-shadow:var(--shadow);
+  animation:enter var(--dur) var(--ease-pop);
+}
+@keyframes enter { from { transform:scale(.92); opacity:0; } }
+
+.options { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--space-2); }
+.options.grid { display:grid; grid-template-columns:repeat(3, 1fr); }
+.options.grid li:nth-child(4) { grid-column:1 / 2; }
+.option {
+  width:100%; min-height:58px; display:flex; align-items:center; gap:var(--space-3);
+  padding:var(--space-2) var(--space-4); border-radius:var(--radius); border:2px solid var(--line);
+  background:var(--surface); font-size:var(--text-option); font-weight:600; text-align:left; cursor:pointer;
+  box-shadow:var(--shadow-pressed); transition:transform var(--dur-fast);
+}
+.option:not(:disabled):active { transform:translateY(1px) scale(.99); }
+.option:disabled { cursor:default; }
+.hanjaOption { justify-content:center; min-height:88px; font-size:var(--text-option-hanja); position:relative; }
+.hanjaOption .mark { position:absolute; top:6px; left:6px; }
+.mark { width:22px; flex:none; display:inline-flex; }
+.hanjaOption .mark { width:auto; }
+/* 정답·오답은 색 말고도 ✓/× 표시와 굵은 테두리로 구분한다. */
+.option.right { border-color:var(--ok); background:var(--ok-soft); color:var(--ok); border-width:3px; }
+.option.wrong { border-color:var(--no); background:var(--no-soft); color:var(--no); border-style:dashed; border-width:3px; }
+.option.rest { opacity:.55; }
+.option.right { animation:bump var(--dur) var(--ease-pop); }
+@keyframes bump { 50% { transform:scale(1.03); } }
+
+.verdict { display:flex; align-items:center; justify-content:center; gap:var(--space-2); font-weight:800; font-size:calc(var(--text-body) + 3px); }
+.verdict.ok { color:var(--ok); }
+
+.explain { display:flex; flex-direction:column; gap:var(--space-4); border-color:var(--no); }
+.answer-row { display:flex; gap:var(--space-4); align-items:center; }
+.answer-tile {
+  flex:none; width:76px; height:76px; display:grid; place-items:center; font-size:var(--text-hanja-card);
+  border:2px solid var(--ok); background:var(--ok-soft); border-radius:var(--radius);
+}
+.answer-reading { font-size:calc(var(--text-body) + 4px); font-weight:800; }
+
+.toast {
+  position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 24px); transform:translateX(-50%); z-index:20;
+  display:flex; align-items:center; gap:var(--space-3); padding:var(--space-3) var(--space-4);
+  max-width:calc(100% - 32px); width:max-content;
+  background:var(--surface); border:2px solid var(--line-strong); border-radius:var(--radius); box-shadow:var(--shadow);
+}
+.toast.mastered { border-color:var(--stamp); }
+.stamp {
+  flex:none; width:56px; height:56px; display:grid; place-items:center; font-size:36px; color:var(--stamp);
+  border:3px solid var(--stamp); border-radius:10px; transform:rotate(-10deg);
+  animation:stamp 420ms var(--ease-pop);
+}
+@keyframes stamp { from { transform:rotate(-10deg) scale(2.2); opacity:0; } }
+.big { font-size:36px; }
+.pop-enter-active, .pop-leave-active { transition:opacity var(--dur), transform var(--dur); }
+.pop-enter-from, .pop-leave-to { opacity:0; transform:translate(-50%, 8px); }
+
+.dialog-back { position:fixed; inset:0; z-index:30; background:#0008; display:grid; place-items:center; padding:var(--space-4); }
+.dialog { width:min(100%, 360px); display:flex; flex-direction:column; gap:var(--space-3); }
+.dialog-actions { display:flex; gap:var(--space-2); justify-content:flex-end; }
+
+/* 어휘 놀이 */
+.hero--word { width:auto; min-width:1.5em; height:auto; padding:var(--space-4) var(--space-6); font-size:calc(var(--text-hanja-hero) * .6); }
+.meaning { font-size:calc(var(--text-body) + 5px); font-weight:700; text-align:center; max-width:100%; line-height:1.45; }
+.wordOption { font-size:calc(var(--text-option) + 9px); justify-content:center; position:relative; }
+.wordOption .mark { position:absolute; left:var(--space-4); width:auto; }
+.answer-line { display:flex; align-items:baseline; gap:var(--space-3); font-size:calc(var(--text-body) + 4px); }
+.answer-word { font-size:calc(var(--text-hanja-card) * .8); }

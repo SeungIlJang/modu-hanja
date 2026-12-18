@@ -1,0 +1,21 @@
+/* scripts/subset-fonts.py가 만든 부분 글꼴(SIL OFL 1.1). 화면 글이나 자료에 새 글자가 들어가면 그 스크립트를 다시 돌린다. */
+@font-face {
+  font-family:'Noto Sans KR';
+  src:url('/fonts/NotoSansKR-VF.subset.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:swap;
+}
+
+@font-face {
+  font-family:'Noto Serif KR';
+  src:url('/fonts/NotoSerifKR-VF.subset.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:block;
+}
+
+/* Noto KR에 없는 드문 한자(구성 요소)만 담은 보충 글꼴. Noto Serif CJK KR에서 가져왔다. */
+@font-face {
+  font-family:'Hanja Extra';
+  src:url('/fonts/HanjaExtra.subset.woff2') format('woff2');
+  font-display:swap;
+}

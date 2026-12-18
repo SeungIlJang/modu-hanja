@@ -1,0 +1,62 @@
+{
+ "level": 9,
+ "minutes": 30,
+ "total": 140,
+ "pass": 84,
+ "areas": [
+  {
+   "key": "hanja",
+   "name": "한자",
+   "points": 4,
+   "types": [
+    {
+     "type": "strokes",
+     "count": 1
+    },
+    {
+     "type": "radical",
+     "count": 1
+    },
+    {
+     "type": "eum",
+     "count": 5
+    },
+    {
+     "type": "eum2h",
+     "count": 5
+    },
+    {
+     "type": "hun",
+     "count": 4
+    },
+    {
+     "type": "hun2h",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "key": "vocab",
+   "name": "어휘",
+   "points": 6,
+   "types": [
+    {
+     "type": "w2r",
+     "count": 4
+    },
+    {
+     "type": "r2w",
+     "count": 2
+    },
+    {
+     "type": "w2m",
+     "count": 2
+    },
+    {
+     "type": "m2w",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

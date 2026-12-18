@@ -1,0 +1,52 @@
+{
+  "name": "modu-hanja",
+  "version": "0.1.0",
+  "private": true,
+  "homepage": "https://seungiljang.github.io/modu-hanja/",
+  "description": "모두의 한자놀이-급수놀이: 상공회의소 한자 시험 기준에 맞춘 비공식 연습 앱",
+  "playStore": {
+    "package": "com.moduseries.hanja",
+    "live": false
+  },
+  "appStore": {
+    "id": "",
+    "live": false
+  },
+  "liveUpdate": {
+    "nativeApi": 1
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test",
+    "data:unihan": "node scripts/extract-unihan.mjs research/unihan",
+    "data:hanja": "node scripts/build-hanja.mjs",
+    "review": "node scripts/write-review.mjs",
+    "review:words": "node scripts/write-words-review.mjs",
+    "data:words": "node scripts/word-candidates.mjs && node scripts/check-words.mjs",
+    "data:homophones": "node scripts/build-homophones.mjs",
+    "check:reading": "node scripts/check-reading.mjs",
+    "app:sync": "vite build && cap sync",
+    "ota:local": "vite build && node -e \"require('fs').cpSync('dist','dist-app',{recursive:true})\" && node scripts/ota-publish.mjs dist-app dist"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
+    "@capgo/capacitor-updater": "^8.54.6",
+    "lucide-vue-next": "^1.0.0",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,98 @@
+/* 디자인 토큰. 색·글자·간격·모서리·움직임은 모두 여기서만 정한다. 설명은 docs/DESIGN.md.
+   A안 "종이 놀이판": 크림색 종이 바탕, 먹색 한자, 귤색 강조, 청록(정답)·주홍(오답). */
+:root {
+  --bg:#F7F1E6;
+  --surface:#FFFDF8;
+  --surface-2:#EFE6D6;
+  --ink:#2A2622;
+  --muted:#675D53;
+  --line:#D9CBB3;
+  --line-strong:#B9A68A;
+  --accent:#AD4C16;          /* 글자·테두리용 귤색(바탕 위 대비 4.5:1 이상) */
+  --accent-fill:#E07A2F;     /* 막대·도장 같은 채움용 귤색 */
+  --accent-ink:#FFFFFF;      /* --accent 위의 글자 */
+  --accent-soft:#FBE6D4;
+  --ok:#17695A;
+  --ok-soft:#E1F1EB;
+  --no:#A83A26;
+  --no-soft:#F9E3DD;
+  --stamp:#C2412B;           /* 완전암기 도장 */
+  --shadow:0 2px 0 #E2D6C1, 0 6px 18px #4A3A2214;
+  --shadow-pressed:0 1px 0 #E2D6C1;
+
+  --font-sans:'Noto Sans KR', 'Hanja Extra', system-ui, sans-serif;
+  --font-hanja:'Noto Serif KR', 'Hanja Extra', 'Noto Sans KR', serif;
+
+  --text-body:17px;
+  --text-small:15px;
+  --text-title:24px;
+  --text-option:19px;
+  --text-option-hanja:40px;
+  --text-hanja-card:48px;
+  --text-hanja-hero:124px;
+
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-8:32px;
+
+  --radius-s:10px;
+  --radius:16px;
+  --radius-l:24px;
+  --touch:52px;              /* 누르는 곳의 최소 높이(48px 이상) */
+  --tabbar:64px;
+  --content:560px;
+
+  --dur-fast:120ms;
+  --dur:220ms;
+  --ease-pop:cubic-bezier(.34, 1.56, .64, 1);
+}
+
+:root[data-size="large"] {
+  --text-body:19px;
+  --text-small:17px;
+  --text-title:26px;
+  --text-option:21px;
+  --text-option-hanja:44px;
+  --text-hanja-card:52px;
+  --text-hanja-hero:136px;
+}
+
+:root[data-size="xlarge"] {
+  --text-body:21px;
+  --text-small:18px;
+  --text-title:28px;
+  --text-option:23px;
+  --text-option-hanja:48px;
+  --text-hanja-card:56px;
+  --text-hanja-hero:148px;
+}
+
+:root[data-theme="dark"] {
+  --bg:#1C1916;
+  --surface:#27231F;
+  --surface-2:#332D27;
+  --ink:#F3ECE0;
+  --muted:#C4B9A9;
+  --line:#4F463C;
+  --line-strong:#6E6254;
+  --accent:#F4A06A;
+  --accent-fill:#E8853F;
+  --accent-ink:#2A1608;
+  --accent-soft:#45301F;
+  --ok:#86D6BE;
+  --ok-soft:#1D3830;
+  --no:#F5A493;
+  --no-soft:#47261F;
+  --stamp:#F07A62;
+  --shadow:0 2px 0 #12100E, 0 6px 18px #0006;
+  --shadow-pressed:0 1px 0 #12100E;
+}
+
+:root[data-motion="off"] {
+  --dur-fast:0ms;
+  --dur:0ms;
+}
