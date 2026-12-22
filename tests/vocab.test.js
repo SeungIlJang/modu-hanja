@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { makeWordQuestion, buildWordRound, recordWord, WORD_TYPES } from '../src/game/vocab.js'
+import { makeWordQuestion, buildWordRound, isWordMastered, masterWord, recordWord, unmasterWord, WORD_TYPES } from '../src/game/vocab.js'
 import { OPTION_COUNT } from '../src/game/quiz.js'
 
 const LEVELS = [9, 8, 7, 6, 5]
@@ -49,6 +49,41 @@ test('한 판: 요청한 수만큼, 처음 보는 낱말과 자주 틀린 낱말
   assert.ok(picked.has(wrong), '자주 틀린 낱말')
   for (const question of round) assert.ok(WORD_TYPES.includes(question.type))
   assert.equal(buildWordRound({ words: pool.slice(0, 3), type: 'w2r', count: 10, progress, rng: seeded(1) }).length, 3)
+})
+
+test('낱말 완전암기: 되돌리기, 꺼내기, 복습에서 틀리면 돌아온다', () => {
+  const progress = {}
+  masterWord(progress, '父母')()
+  assert.deepEqual(progress.words, {}, '기록이 없던 낱말은 없던 대로')
+  recordWord(progress, '父母', true)
+  const undo = masterWord(progress, '父母')
+  assert.equal(isWordMastered(progress, '父母'), true)
+  assert.equal(recordWord(progress, '父母', true), null)
+  assert.equal(isWordMastered(progress, '父母'), true, '복습에서 맞히면 그대로')
+  assert.equal(recordWord(progress, '父母', false), 'returned')
+  assert.deepEqual(progress.words['父母'], { right: 2, wrong: 1 })
+  undo()
+  assert.deepEqual(progress.words['父母'], { right: 1, wrong: 0 })
+  masterWord(progress, '父母')
+  unmasterWord(progress, '父母')
+  assert.deepEqual(progress.words['父母'], { right: 1, wrong: 0 })
+})
+
+test('완전암기한 낱말은 복습으로만, 한 판의 10% 이내. 다 외웠으면 복습만', () => {
+  const pool = WORDS.filter(item => item.level === 9)
+  const progress = { words: {} }
+  for (const item of pool.slice(0, 20)) masterWord(progress, item.w)
+  for (const count of [10, 20, 90]) {
+    const round = buildWordRound({ words: pool, type: 'mix', count, progress, rng: seeded(count) })
+    const reviews = round.filter(question => question.review)
+    assert.ok(reviews.length > 0 && reviews.length <= round.length * 0.1, `${round.length}문제 중 복습 ${reviews.length}`)
+    for (const question of round) assert.equal(isWordMastered(progress, question.w), question.review)
+    assert.equal(new Set(round.map(question => question.w)).size, round.length)
+  }
+  for (const item of pool) masterWord(progress, item.w)
+  const review = buildWordRound({ words: pool, type: 'w2r', count: 10, progress, rng: seeded(5) })
+  assert.equal(review.length, 10)
+  assert.ok(review.every(question => question.review))
 })
 
 test('맞힘·틀림 기록', () => {

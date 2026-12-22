@@ -6,6 +6,8 @@ import BackHeader from '../components/BackHeader.vue'
 import { LEVELS } from '../data/index.js'
 import { wordsOfLevels } from '../data/words.js'
 import { COUNTS } from '../game/round.js'
+import { isWordMastered, unmasterWord, wordRoundPlan } from '../game/vocab.js'
+import { progress } from '../stores/progress.js'
 import { settings } from '../stores/settings.js'
 import { startWordRound } from '../stores/wordRound.js'
 
@@ -19,8 +21,13 @@ const TYPES = [
   { key: 'mix', label: '섞어서', hint: '세 가지를 섞어서' }
 ]
 
-const levelInfo = computed(() => LEVELS.map(level => ({ level, total: wordsOfLevels([level]).length })))
-const available = computed(() => wordsOfLevels(pick.levels).length)
+const levelInfo = computed(() => LEVELS.map(level => {
+  const words = wordsOfLevels([level])
+  return { level, total: words.length, mastered: words.filter(item => isWordMastered(progress, item.w)).length }
+}))
+const plan = computed(() => wordRoundPlan(wordsOfLevels(pick.levels), pick.count, progress))
+const size = computed(() => plan.value.fresh + plan.value.review)
+const masteredWords = computed(() => wordsOfLevels(pick.levels).filter(item => isWordMastered(progress, item.w)))
 
 function toggleLevel(level) {
   const set = new Set(pick.levels)
@@ -49,7 +56,7 @@ function start() {
         <button v-for="info in levelInfo" :key="info.level" class="chip level" type="button"
           :aria-pressed="pick.levels.includes(info.level)" @click="toggleLevel(info.level)">
           <span class="level-name">{{ info.level }}급</span>
-          <span class="small muted">{{ info.total }}개</span>
+          <span class="small muted">{{ info.mastered }}/{{ info.total }}</span>
         </button>
       </div>
       <p class="small muted">그 급수에서 새로 배우는 한자가 들어간 낱말이에요.</p>
@@ -79,9 +86,21 @@ function start() {
       </div>
     </section>
 
-    <p v-if="available < pick.count" class="notice small">고른 급수의 낱말이 {{ available }}개라 이번 판은 {{ available }}문제예요.</p>
+    <p v-if="!plan.learning" class="notice small">고른 급수의 낱말을 모두 완전암기했어요! 이번 판은 복습 {{ size }}문제예요.</p>
+    <p v-else-if="size < pick.count" class="notice small">아직 못 외운 낱말이 {{ plan.learning }}개 남아서 이번 판은 {{ size }}문제예요.</p>
     <p v-else class="small muted center">처음 보는 낱말과 자주 틀린 낱말이 먼저 나와요</p>
     <button class="btn btn--primary btn--block start" type="button" @click="start">시작하기</button>
+
+    <details v-if="masteredWords.length" class="card mastered">
+      <summary>완전암기한 낱말 {{ masteredWords.length }}개</summary>
+      <ul>
+        <li v-for="item in masteredWords" :key="item.w">
+          <span class="hanja word">{{ item.w }}</span>
+          <span class="read">{{ item.r }}</span>
+          <button class="btn small" type="button" :aria-label="`${item.r} 완전암기에서 꺼내기`" @click="unmasterWord(progress, item.w)">꺼내기</button>
+        </li>
+      </ul>
+    </details>
   </main>
 </template>
 
@@ -98,4 +117,10 @@ function start() {
 .icon-btn:disabled { opacity:.35; cursor:default; }
 .start { font-size:calc(var(--text-body) + 2px); min-height:60px; }
 .center { text-align:center; }
+.mastered { padding:0 var(--space-4); box-shadow:none; }
+.mastered summary { min-height:var(--touch); display:list-item; line-height:var(--touch); font-weight:700; cursor:pointer; }
+.mastered ul { list-style:none; margin:0; padding:0 0 var(--space-3); display:flex; flex-direction:column; gap:var(--space-2); }
+.mastered li { display:flex; align-items:center; gap:var(--space-3); }
+.mastered .word { font-size:calc(var(--text-body) + 7px); color:var(--stamp); }
+.mastered .read { flex:1; font-weight:700; }
 </style>

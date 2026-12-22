@@ -2,7 +2,7 @@
 export const KEY = 'modu-hanja'
 export const VERSION = 1
 
-// chars: 한자별 완전암기 기록, words: 한자어별 맞힘·틀림, days: 공부한 날, tests: 실전 테스트 기록
+// chars: 한자별 완전암기 기록, words: 한자어별 맞힘·틀림과 완전암기, days: 공부한 날, tests: 실전 테스트 기록
 export const emptyProgress = () => ({ version: VERSION, chars: {}, words: {}, days: [], tests: [] })
 
 export function migrate(data) {

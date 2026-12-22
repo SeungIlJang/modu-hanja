@@ -65,7 +65,7 @@
 .toast {
   position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 24px); transform:translateX(-50%); z-index:20;
   display:flex; align-items:center; gap:var(--space-3); padding:var(--space-3) var(--space-4);
-  max-width:calc(100% - 32px); width:max-content;
+  max-width:calc(100% - 32px); width:max-content; word-break:keep-all;
   background:var(--surface); border:2px solid var(--line-strong); border-radius:var(--radius); box-shadow:var(--shadow);
 }
 .toast.mastered { border-color:var(--stamp); }
@@ -74,6 +74,7 @@
   border:3px solid var(--stamp); border-radius:10px; transform:rotate(-10deg);
   animation:stamp 420ms var(--ease-pop);
 }
+.stamp--word { width:auto; min-width:56px; padding:0 6px; font-size:24px; white-space:nowrap; }
 @keyframes stamp { from { transform:rotate(-10deg) scale(2.2); opacity:0; } }
 .big { font-size:36px; }
 .pop-enter-active, .pop-leave-active { transition:opacity var(--dur), transform var(--dur); }
