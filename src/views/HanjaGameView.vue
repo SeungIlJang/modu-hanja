@@ -1,12 +1,12 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { X, Check, Circle, Flame, ArrowRight } from 'lucide-vue-next'
+import { X, Check, Circle, Flame, ArrowRight, Stamp, Undo2 } from 'lucide-vue-next'
 import CharNote from '../components/CharNote.vue'
 import CharWords from '../components/CharWords.vue'
 import { BY_CHAR, charsOfLevels } from '../data/index.js'
 import { makeQuestion, readingOf } from '../game/quiz.js'
-import { recordAnswer } from '../game/mastery.js'
+import { isMastered, masterNow, recordAnswer } from '../game/mastery.js'
 import { recordDay } from '../game/storage.js'
 import { progress } from '../stores/progress.js'
 import { round } from '../stores/round.js'
@@ -21,6 +21,7 @@ const index = ref(0)
 const question = ref(null)
 const chosen = ref(null)       // 고른 보기 번호
 const toast = ref(null)        // { type: 'mastered' | 'returned', h }
+const undoSend = ref(null)     // 도장 단추로 바로 보낸 뒤 되돌리는 함수
 const quitting = ref(false)
 let timer = null
 let toastTimer = null
@@ -29,16 +30,19 @@ const current = computed(() => round.questions[index.value])
 const item = computed(() => current.value && BY_CHAR[current.value.h])
 const answered = computed(() => chosen.value !== null)
 const correct = computed(() => answered.value && chosen.value === question.value.answer)
+// 이미 완전암기인 복습 문제와 방금 틀린 한자에는 도장 단추를 두지 않는다.
+const canSend = computed(() => item.value && !isMastered(progress, item.value.h) && (!answered.value || correct.value))
 const total = computed(() => round.questions.length)
 
 watch(index, () => {
   if (!current.value) return
   question.value = makeQuestion(item.value, current.value.dir, pool)
   chosen.value = null
+  undoSend.value = null
 }, { immediate: true })
 
 function choose(option) {
-  if (answered.value) return
+  if (answered.value || undoSend.value) return
   chosen.value = option
   const ok = option === question.value.answer
   const { h, dir, review } = current.value
@@ -58,6 +62,28 @@ function choose(option) {
   else nextTick(() => document.querySelector('.explain')?.scrollIntoView({ behavior: settings.motion ? 'smooth' : 'auto', block: 'start' }))
 }
 
+// 3번씩 맞히지 않아도 바로 완전암기로 보내고 다음 문제로 간다. 잘못 눌렀으면 넘어가기 전에 되돌릴 수 있다.
+function sendNow() {
+  if (!canSend.value) return
+  clearTimeout(timer)
+  clearTimeout(toastTimer)
+  const { h } = current.value
+  undoSend.value = masterNow(progress, h)
+  round.mastered.push(h)
+  toast.value = { type: 'mastered', h }
+  play('stamp')
+  timer = setTimeout(next, 2000)
+}
+
+function undo() {
+  clearTimeout(timer)
+  undoSend.value()
+  undoSend.value = null
+  round.mastered.pop()
+  toast.value = null
+  if (answered.value) timer = setTimeout(next, 650)
+}
+
 function next() {
   clearTimeout(timer)
   toast.value = null
@@ -70,7 +96,7 @@ function next() {
 
 function quit() {
   clearTimeout(timer)
-  router.replace(round.answers.length ? '/hanja/result' : '/hanja')
+  router.replace(round.answers.length || round.mastered.length ? '/hanja/result' : '/hanja')
 }
 
 onBeforeUnmount(() => { clearTimeout(timer); clearTimeout(toastTimer) })
@@ -100,10 +126,15 @@ const chosenItem = computed(() => answered.value && !correct.value ? BY_CHAR[que
     </header>
 
     <section class="prompt" aria-live="polite">
-      <p class="ask small muted">
-        <span v-if="current.review" class="badge">복습</span>
-        {{ current.dir === 'h2m' ? '이 한자의 뜻과 음은?' : '이 뜻과 음의 한자는?' }}
-      </p>
+      <div class="ask-row">
+        <p class="ask small muted">
+          <span v-if="current.review" class="badge">복습</span>
+          {{ current.dir === 'h2m' ? '이 한자의 뜻과 음은?' : '이 뜻과 음의 한자는?' }}
+        </p>
+        <button v-if="canSend" class="send small" type="button" aria-label="바로 완전암기로 보내기" @click="sendNow">
+          <Stamp :size="22" aria-hidden="true" /> 완전암기
+        </button>
+      </div>
       <div v-if="current.dir === 'h2m'" class="hero hanja" lang="zh-Hant" :key="index">{{ question.prompt }}</div>
       <div v-else class="reading" :key="index">{{ question.prompt }}</div>
     </section>
@@ -111,7 +142,7 @@ const chosenItem = computed(() => answered.value && !correct.value ? BY_CHAR[que
     <ol class="options" :class="{ grid: current.dir === 'm2h' }">
       <li v-for="(option, number) in question.options" :key="option.h">
         <button type="button" class="option" :class="[stateOf(number), { hanjaOption: current.dir === 'm2h' }]"
-          :disabled="answered" @click="choose(number)">
+          :disabled="answered || Boolean(undoSend)" @click="choose(number)">
           <span class="mark" aria-hidden="true">
             <Check v-if="stateOf(number) === 'right'" :size="22" :stroke-width="3" />
             <X v-else-if="stateOf(number) === 'wrong'" :size="22" :stroke-width="3" />
@@ -148,6 +179,9 @@ const chosenItem = computed(() => answered.value && !correct.value ? BY_CHAR[que
         <template v-if="toast.type === 'mastered'">
           <span class="stamp hanja">{{ toast.h }}</span>
           <span><strong>완전암기!</strong> 이제 가끔 복습으로만 나와요.</span>
+          <button v-if="undoSend" class="btn undo" type="button" @click="undo">
+            <Undo2 :size="20" aria-hidden="true" /> 되돌리기
+          </button>
         </template>
         <template v-else>
           <span class="hanja big">{{ toast.h }}</span>

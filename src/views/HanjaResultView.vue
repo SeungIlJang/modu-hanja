@@ -14,6 +14,7 @@ const wrongChars = computed(() => [...new Set(round.answers.filter(answer => !an
 const masteredChars = computed(() => round.mastered.map(h => BY_CHAR[h]))
 const returnedChars = computed(() => round.returned.map(h => BY_CHAR[h]))
 const cheer = computed(() => {
+  if (!round.answers.length) return '아는 한자를 완전암기로 보냈어요.'
   const rate = round.answers.length ? right.value / round.answers.length : 0
   if (rate === 1) return '모두 맞혔어요!'
   if (rate >= 0.8) return '아주 잘했어요!'

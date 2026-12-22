@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { isMastered, recordAnswer, unmaster } from '../src/game/mastery.js'
+import { isMastered, masterNow, recordAnswer, unmaster } from '../src/game/mastery.js'
 import { buildReviewRound, buildRound } from '../src/game/round.js'
 import { emptyProgress } from '../src/game/storage.js'
 
@@ -55,6 +55,23 @@ test('사용자가 직접 완전암기에서 꺼낼 수 있다', () => {
   unmaster(progress, '木')
   assert.equal(isMastered(progress, '木'), false)
   assert.equal(progress.chars['木'].h2m, 0)
+})
+
+test('도장 단추로 횟수를 채우지 않고 바로 완전암기로 보내고, 되돌리면 이전 기록 그대로다', () => {
+  const progress = emptyProgress()
+  masterNow(progress, '金')()
+  assert.equal('金' in progress.chars, false, '기록이 없던 한자는 없던 대로')
+  answer(progress, '金', 'h2m', 2)
+  const before = { ...progress.chars['金'] }
+  const undo = masterNow(progress, '金')
+  assert.equal(isMastered(progress, '金'), true)
+  assert.equal(progress.chars['金'].right, 2, '맞힌 수는 늘지 않는다')
+  undo()
+  assert.deepEqual(progress.chars['金'], before)
+  masterNow(progress, '金')
+  const { questions } = buildRound({ chars: level9, direction: 'mix', count: 50, progress, rng })
+  assert.ok(!questions.some(question => question.h === '金' && !question.review))
+  assert.equal(recordAnswer(progress, '金', 'h2m', false), 'returned', '복습에서 틀리면 돌아온다')
 })
 
 const masterAll = (progress, items) => items.forEach(item => { answer(progress, item.h, 'h2m', 3); answer(progress, item.h, 'm2h', 3) })

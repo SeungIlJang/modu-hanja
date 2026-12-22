@@ -9,6 +9,14 @@
 
 .prompt { display:flex; flex-direction:column; align-items:center; gap:var(--space-2); min-height:190px; justify-content:center; }
 .ask { display:flex; align-items:center; gap:var(--space-2); }
+.ask-row { align-self:stretch; min-height:var(--touch); display:flex; align-items:center; justify-content:space-between; gap:var(--space-2); }
+/* 바로 완전암기로 보내는 도장 단추 */
+.send {
+  flex:none; min-height:var(--touch); display:inline-flex; align-items:center; gap:var(--space-1); padding:0 var(--space-3);
+  border:2px solid var(--stamp); border-radius:var(--radius); background:var(--surface); color:var(--stamp); font-weight:700; cursor:pointer;
+}
+.send:active { transform:scale(.97); }
+.undo { flex:none; white-space:nowrap; padding-inline:var(--space-3); }
 .hero {
   font-size:var(--text-hanja-hero); width:1.5em; height:1.5em; display:grid; place-items:center;
   background:var(--surface); border:2px solid var(--line-strong); border-radius:var(--radius-l); box-shadow:var(--shadow);
