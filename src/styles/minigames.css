@@ -24,11 +24,21 @@
 }
 .slot.filled { background:var(--surface); border-style:solid; border-color:var(--accent); cursor:pointer; }
 .slot.fixed { background:var(--surface-2); border-style:solid; border-color:var(--line); }
-.slots.ok .slot:not(.fixed) { border:3px solid var(--ok); background:var(--ok-soft); color:var(--ok); }
-.slots.no .slot:not(.fixed) { border:3px solid var(--ok); background:var(--ok-soft); }
+/* 채점한 칸: 맞은 칸은 청록 실선과 ✓, 틀린 칸은 주홍 점선과 ×. 하나라도 틀리면 칸들이 좌우로 흔들린다. */
+.slot { position:relative; }
+.slot.right { border:3px solid var(--ok); background:var(--ok-soft); color:var(--ok); cursor:default; }
+.slot.wrong { border:3px dashed var(--no); background:var(--no-soft); color:var(--no); cursor:default; }
+.slot-mark {
+  position:absolute; top:-9px; right:-9px; width:24px; height:24px; display:grid; place-items:center;
+  border-radius:50%; background:var(--ok); color:var(--surface);
+}
+.slot.wrong .slot-mark { background:var(--no); }
+.slots.no { animation:shake 400ms; }
+.verdict.no { color:var(--no); }
 
 .reveal { display:flex; flex-direction:column; gap:var(--space-3); border-color:var(--ok); }
-.reveal.no { border-color:var(--no); }
+.reveal.no { border:2px solid var(--no); background:var(--no-soft); }
+.reveal.no .reveal-big { background:var(--surface); }
 .reveal-row { display:flex; align-items:center; gap:var(--space-4); }
 .reveal-big {
   flex:none; min-width:84px; height:84px; padding:0 var(--space-2); display:grid; place-items:center; font-size:56px;
