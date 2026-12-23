@@ -6,6 +6,7 @@ import UpdateBanner from '../components/UpdateBanner.vue'
 import { progress } from '../stores/progress.js'
 import { currentStreak } from '../game/storage.js'
 import { HANJA } from '../data/index.js'
+import { GAME_INFO } from '../data/game-info.js'
 
 const streak = computed(() => currentStreak(progress.days))
 const masteredTotal = computed(() => HANJA.filter(item => progress.chars[item.h]?.mastered).length)
@@ -53,6 +54,17 @@ const masteredTotal = computed(() => HANJA.filter(item => progress.chars[item.h]
       <ChevronRight :size="24" aria-hidden="true" />
     </RouterLink>
 
+    <section class="games">
+      <h2>게임 <span class="muted small">놀면서 한 번 더</span></h2>
+      <div class="game-grid">
+        <RouterLink v-for="(info, kind) in GAME_INFO" :key="kind" :to="`/games/${kind}`" class="mini card">
+          <span class="tile hanja" aria-hidden="true">{{ info.tile }}</span>
+          <strong>{{ info.name }}</strong>
+          <span class="muted small">{{ info.hint }}</span>
+        </RouterLink>
+      </div>
+    </section>
+
     <UnofficialNote />
   </main>
 </template>
@@ -74,4 +86,8 @@ const masteredTotal = computed(() => HANJA.filter(item => progress.chars[item.h]
   font-size:var(--text-hanja-card); border-radius:var(--radius);
   background:var(--accent-soft); border:1.5px solid var(--line-strong);
 }
+.games { display:flex; flex-direction:column; gap:var(--space-3); }
+.game-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-3); }
+.mini { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-1); padding:var(--space-3); text-decoration:none; color:inherit; word-break:keep-all; }
+.mini .tile { width:52px; height:52px; font-size:32px; margin-bottom:var(--space-1); }
 </style>

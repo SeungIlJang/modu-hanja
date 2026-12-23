@@ -1,0 +1,83 @@
+/* 게임 6종의 화면 모양. 색·간격은 tokens.css의 값을 쓴다. */
+.mini-prompt { min-height:0; padding-top:var(--space-2); }
+.mini-prompt .meaning { font-size:calc(var(--text-body) + 3px); padding:var(--space-4); }
+.sub { font-size:calc(var(--text-body) + 4px); font-weight:800; }
+.match-head { display:flex; flex-direction:column; align-items:center; gap:var(--space-1); }
+
+/* 조각: 누르는 한자 패 */
+.piece {
+  width:100%; min-height:72px; display:grid; place-items:center; font-size:var(--text-option-hanja);
+  background:var(--surface); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-pressed); cursor:pointer;
+}
+.piece:not(:disabled):active { transform:translateY(1px) scale(.98); }
+.piece:disabled { cursor:default; }
+.tray .piece:disabled { opacity:.3; }
+.tray, .find-grid, .match-grid { list-style:none; margin:0; padding:0; display:grid; gap:var(--space-2); }
+.tray { grid-template-columns:repeat(3, 1fr); }
+.tray.wide { grid-template-columns:repeat(4, 1fr); }
+
+/* 채울 칸 */
+.slots { display:flex; justify-content:center; gap:var(--space-2); }
+.slot {
+  width:68px; height:68px; display:grid; place-items:center; font-size:var(--text-option-hanja); color:var(--ink);
+  background:transparent; border:2px dashed var(--line-strong); border-radius:var(--radius);
+}
+.slot.filled { background:var(--surface); border-style:solid; border-color:var(--accent); cursor:pointer; }
+.slot.fixed { background:var(--surface-2); border-style:solid; border-color:var(--line); }
+.slots.ok .slot:not(.fixed) { border:3px solid var(--ok); background:var(--ok-soft); color:var(--ok); }
+.slots.no .slot:not(.fixed) { border:3px solid var(--ok); background:var(--ok-soft); }
+
+.reveal { display:flex; flex-direction:column; gap:var(--space-3); border-color:var(--ok); }
+.reveal.no { border-color:var(--no); }
+.reveal-row { display:flex; align-items:center; gap:var(--space-4); }
+.reveal-big {
+  flex:none; min-width:84px; height:84px; padding:0 var(--space-2); display:grid; place-items:center; font-size:56px;
+  border:2px solid var(--ok); background:var(--ok-soft); border-radius:var(--radius); animation:enter var(--dur) var(--ease-pop);
+}
+.reveal-big.word { font-size:34px; white-space:nowrap; }
+.reveal-line { font-size:calc(var(--text-body) + 4px); font-weight:800; }
+.reveal-inline { font-size:calc(var(--text-body) + 9px); }
+
+/* 닮은 글자 찾기 */
+.find-grid { grid-template-columns:repeat(4, 1fr); }
+.find-grid .piece.right { border:3px solid var(--ok); background:var(--ok-soft); color:var(--ok); animation:bump var(--dur) var(--ease-pop); }
+.find-grid .piece.wrong { border:3px dashed var(--no); background:var(--no-soft); color:var(--no); }
+.find-grid .piece.rest { opacity:.45; }
+
+/* 짝 맞추기 */
+.match-grid { grid-template-columns:repeat(3, 1fr); }
+.flip {
+  width:100%; min-height:92px; padding:var(--space-1); display:grid; place-items:center; text-align:center; cursor:pointer;
+  background:var(--accent-soft); border:2px solid var(--line-strong); border-radius:var(--radius); box-shadow:var(--shadow-pressed);
+  font-size:var(--text-option-hanja); word-break:keep-all;
+}
+.flip.text { font-size:var(--text-body); font-weight:700; }
+.flip.shown { background:var(--surface); border-color:var(--accent); animation:enter var(--dur) var(--ease-pop); }
+.flip.found { border:3px solid var(--ok); background:var(--ok-soft); color:var(--ok); cursor:default; }
+.flip .back { font-size:30px; font-weight:800; color:var(--accent); }
+
+/* 반대말 짝짓기 */
+.link { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6); }
+.link ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--space-2); }
+.link-item {
+  position:relative; width:100%; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--surface); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-pressed); cursor:pointer;
+}
+.link-item .hanja { font-size:36px; line-height:1.2; }
+.link-item[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
+.link-item.done { border:3px solid var(--ok); background:var(--ok-soft); color:var(--ok); cursor:default; }
+.link-item.done .hanja { font-size:28px; }
+.order {
+  position:absolute; top:4px; left:6px; width:22px; height:22px; display:grid; place-items:center;
+  border-radius:50%; background:var(--ok); color:var(--surface); font-size:13px; font-weight:800;
+}
+.link.shake [aria-pressed="true"] { border-color:var(--no); background:var(--no-soft); animation:shake 400ms; }
+@keyframes shake { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
+
+/* 끝난 뒤 */
+.game-page .score { text-align:center; display:flex; flex-direction:column; gap:var(--space-1); padding:var(--space-6) var(--space-4); }
+.game-page .score .big strong { font-size:56px; color:var(--accent); }
+.game-page .block { display:flex; flex-direction:column; gap:var(--space-3); }
+.wrong-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--space-2); }
+.wrong-list .card { padding:var(--space-3) var(--space-4); box-shadow:none; }
+.game-page .actions { display:flex; flex-direction:column; gap:var(--space-2); }

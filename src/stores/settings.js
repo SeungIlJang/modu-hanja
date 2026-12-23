@@ -11,13 +11,15 @@ const DEFAULTS = {
   // 한자 놀이에서 마지막으로 고른 것
   hanja: { levels: [9], direction: 'mix', count: 20 },
   // 어휘 놀이에서 마지막으로 고른 것
-  words: { levels: [9], type: 'mix', count: 20 }
+  words: { levels: [9], type: 'mix', count: 20 },
+  // 게임에서 마지막으로 고른 급수
+  games: { levels: [8] }
 }
 
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')
-    return saved?.version === 1 ? { ...DEFAULTS, ...saved, hanja: { ...DEFAULTS.hanja, ...saved.hanja }, words: { ...DEFAULTS.words, ...saved.words } } : structuredClone(DEFAULTS)
+    return saved?.version === 1 ? { ...DEFAULTS, ...saved, hanja: { ...DEFAULTS.hanja, ...saved.hanja }, words: { ...DEFAULTS.words, ...saved.words }, games: { ...DEFAULTS.games, ...saved.games } } : structuredClone(DEFAULTS)
   } catch {
     return structuredClone(DEFAULTS)
   }
