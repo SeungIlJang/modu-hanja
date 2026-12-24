@@ -27,6 +27,7 @@ export async function startLiveUpdate(own) {
       update.error = decision.reason === 'same' ? '' : decision.reason
       return
     }
+    update.next = latest.version
     update.status = 'downloading'
     const listener = await updater.addListener('download', event => { update.percent = event?.percent ?? null })
     // 플러그인이 압축 파일을 이 SHA-256 값으로 검증한 뒤 푼다

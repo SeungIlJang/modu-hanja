@@ -16,11 +16,20 @@ export function updateDecision(own, latest) {
 export function updateMessage({ status, percent }) {
   if (status === 'downloading') {
     const known = Number.isFinite(percent) && percent >= 0 && percent <= 100
-    return known ? `새 버전을 받는 중이에요… ${Math.round(percent)}%` : '새 버전을 받는 중이에요…'
+    return known ? `업데이트 중입니다… ${Math.round(percent)}%` : '업데이트 중입니다…'
   }
-  if (status === 'applying') return '새 버전으로 바꾸는 중이에요. 잠시만 기다려 주세요.'
-  if (status === 'ready') return '새 버전을 받았어요. 다음에 앱을 열 때 바뀌어요.'
+  if (status === 'applying') return '업데이트 중입니다. 곧 새 화면으로 바뀌어요.'
+  if (status === 'ready') return '업데이트를 받았어요. 다음에 앱을 열 때 바뀌어요.'
   return ''
+}
+
+// 안내 아래에 보여 줄 버전: 지금 화면 → 받는 화면. 버전은 앞 8자만 보인다.
+export function updateVersions({ version, next }) {
+  const short = text => (text ? String(text).slice(0, 8) : '')
+  if (!version && !next) return ''
+  if (!next) return `지금 버전 ${short(version)}`
+  if (!version) return `새 버전 ${short(next)}`
+  return `지금 버전 ${short(version)} → 새 버전 ${short(next)}`
 }
 
 // 설정 화면의 버전 줄: 번들 버전, 만든 날, 앱 버전
